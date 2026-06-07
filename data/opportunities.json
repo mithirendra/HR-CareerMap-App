@@ -1,0 +1,29 @@
+{
+  "internships": [
+    {
+      "title": "General Internship Programme",
+      "company": "Mitma Consulting",
+      "location": "Kuala Lumpur",
+      "deadline": "Open all year",
+      "link": "https://mitmaconsulting.framer.ai/contact"
+    }
+  ],
+  "graduate_programs": [
+    {
+      "title": "Graduate Programme",
+      "company": "Mitma Consulting",
+      "location": "Kuala Lumpur",
+      "deadline": "Open all year",
+      "link": "https://mitmaconsulting.framer.ai/contact"
+    }
+  ],
+  "scholarships": [
+    {
+      "title": "Scholarship Programme",
+      "company": "Mitma Consulting",
+      "location": "Kuala Lumpur",
+      "deadline": "Open all year",
+      "link": "https://mitmaconsulting.framer.ai/contact"
+    }
+  ]
+}

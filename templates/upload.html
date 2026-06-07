@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}CareerMap — Upload Your CV{% endblock %}
+
+{% block content %}
+  <div class="upload-page">
+      <h1 class="upload-title">Upload Your CV</h1>
+      <p class="upload-subtitle">We'll extract your skills and experience automatically.</p>
+
+      <!-- CV UPLOAD ZONE -->
+      <div class="upload-zone" id="uploadZone">
+          <div class="upload-zone-icon">
+            <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+              <rect x="8" y="4" width="28" height="36" rx="4" fill="#ffece1" stroke="#f49052" stroke-width="2"/>
+              <path d="M16 16h16M16 22h16M16 28h10" stroke="#f49052" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <p class="upload-zone-text">Drag and drop your CV here</p>
+          <p class="upload-zone-formats">PDF or Word — max 5MB</p>
+          <label class="btn-primary" for="cvFile">Browse Files</label>
+          <input type="file" id="cvFile" accept=".pdf,.docx" hidden>
+      </div>
+      <!-- end of uploadZone div -->
+      
+      <!-- REVIEW SECTION — hidden until CV is parsed -->
+      <div class="review-section" id="reviewSection" style="display:none;">
+        <h2 class="review-title">Here is what we extracted</h2>
+        <p class="review-subtitle">Review and confirm before we generate your recommendations.</p>
+        <div class="review-content" id="reviewContent"></div>
+        <div style="text-align:center; margin-top:1.5rem;">
+          <p class="upload-instruction">Click the button below to go to the next section</p>
+          <button class="btn-primary" id="confirmCV">
+            Looks good — Click to continue
+          </button>
+          <hr class="section-divider">
+        </div>
+
+        <div style="margin-top:2rem;">
+          <div class="lock-notice">
+            <div class="lock-icon">🔒</div>
+            <div class="lock-title">Full Version Only</div>
+            <div class="lock-desc">AI-powered CV analysis are only available in the full version of CareerMap. Contact Mitma Consulting to get the full version.</div>
+            <div class="lock-logo">
+              <a href="https://mitmaconsulting.framer.ai" target="_blank">
+                <img src="/static/images/mitma_logo_color.png" alt="Mitma Consulting">
+              </a>
+            </div>
+            <div class="lock-btns">
+              <a href="https://mitmaconsulting.framer.ai/contact" target="_blank" class="lock-btn">Contact Mitma Consulting →</a>
+              <a href="https://www.linkedin.com/in/" target="_blank" class="lock-btn">Connect on LinkedIn →</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <!-- end of review section -->
+
+      <!-- INSTRUCTIONS AND BUTTONS — hidden until CV is parsed -->
+      <div id="analyseOptions" style="display:none;">
+          <p class="upload-instruction">Click the button below to analyse your CV:</p>
+          <ul class="upload-instruction-list">
+              <li><span>Analyse My CV</span> — fast, rule-based extraction</li>
+          </ul>
+          <div class="submit-buttons">
+              <button class="btn-primary" id="submitCV" disabled>
+                Analyse My CV
+              </button>
+          </div>
+      </div>
+      <!-- end of analyse Options -->
+
+  </div>
+  <!-- end of upload-page div -->
+
+{% endblock %}

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}CareerMap - Demo | Mitma Consulting{% endblock %}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/static/css/layout.css">
+    <link rel="stylesheet" href="/static/css/pages.css">
+    <link rel="icon" type="image/png" href="/static/images/mitma_favicon.png">
+
+</head>
+
+<body>
+
+    <!-- TOPBAR — appears on every page -->
+    <div class="topbar">
+        <div class="topbar-left">
+            <a href="/" style="text-decoration:none;"><div class="topbar-app-name">MITMA CAREER<span>MAP</span></div></a>
+            <div class="topbar-by">By Mitma Consulting</div>
+            <div class="topbar-subtitle">AI-powered Career Recommendations for Young Talent</div>
+            <div class="demo-badge">DEMO VERSION</div>
+        </div>
+        <!-- end of topbar-left div -->
+
+        <div class="topbar-right">
+            <a href="https://mitmaconsulting.framer.ai/" target="_blank">
+                <img src="/static/images/mitma_logo_color.png" height="46" alt="Mitma Consulting"/>
+            </a>
+        </div>
+        <!-- end of topbar right div -->
+        
+    </div>
+    <!-- end of topbar div -->
+
+    <!-- STEP PROGRESS BAR — shown on upload, questions, results pages -->
+    {% if show_steps %}
+    <div class="step-bar">
+        <div class="step {% if step >= 1 %}active{% endif %} {% if step > 1 %}done{% endif %}">
+        <div class="step-num">{% if step > 1 %}✓{% else %}1{% endif %}</div>
+        <div class="step-label">Upload CV</div>
+        </div>
+        <div class="step-line {% if step > 1 %}done{% endif %}"></div>
+        <div class="step {% if step >= 2 %}active{% endif %} {% if step > 2 %}done{% endif %}">
+        <div class="step-num">{% if step > 2 %}✓{% else %}2{% endif %}</div>
+        <div class="step-label">Answer Questions</div>
+        </div>
+        <div class="step-line {% if step > 2 %}done{% endif %}"></div>
+        <div class="step {% if step >= 3 %}active{% endif %}">
+        <div class="step-num">3</div>
+        <div class="step-label">Your Results</div>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- PAGE CONTENT — each page fills this block -->
+    {% block content %}{% endblock %}
+
+    <!-- FOOTER -->
+    <footer>
+        <hr>
+        <p>&copy; 2026 Mitma Consulting · Mitma CareerMap Demo Version ·
+        Built by Mithirendra Maniam</p>
+    </footer>
+
+    <script src="/static/js/main.js"></script>
+
+</body>
+</html>

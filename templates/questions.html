@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+
+{% block title %}CareerMap — Tell Us More{% endblock %}
+
+{% block content %}
+<div class="questions-page">
+
+  <h1 class="questions-title">Tell Us More About Yourself</h1>
+  <p class="questions-subtitle">Answer the questions below so we can personalise your career recommendations.</p>
+
+  <form id="questionsForm">
+
+    <!-- Q1 -->
+    <div class="question-block">
+      <label class="question-label">1. Which industry interests you most?</label>
+      <select name="industry">
+        <option value="">Select an industry</option>
+        <option>Banking & Finance</option>
+        <option>Human Resources</option>
+        <option>Technology</option>
+        <option>Healthcare</option>
+        <option>Education</option>
+        <option>Marketing & Communications</option>
+        <option>Operations & Supply Chain</option>
+        <option>Consulting</option>
+        <option>Public Sector</option>
+        <option>Other</option>
+      </select>
+    </div>
+
+    <!-- Q2 -->
+    <div class="question-block">
+      <label class="question-label">2. What type of work environment suits you?</label>
+      <select name="environment">
+        <option value="">Select an environment</option>
+        <option>Corporate — structured and process-driven</option>
+        <option>Startup — fast-paced and flexible</option>
+        <option>Government — stable and structured</option>
+        <option>Remote — independent and self-directed</option>
+        <option>Hybrid — mix of office and remote</option>
+      </select>
+    </div>
+
+    <!-- Q3 -->
+    <div class="question-block">
+      <label class="question-label">3. What kind of tasks energise you most? (select all that apply)</label>
+      <div class="checkbox-group">
+        <label><input type="checkbox" name="tasks" value="Analysing data"> Analysing data</label>
+        <label><input type="checkbox" name="tasks" value="Working with people"> Working with people</label>
+        <label><input type="checkbox" name="tasks" value="Solving problems"> Solving problems</label>
+        <label><input type="checkbox" name="tasks" value="Creating content"> Creating content</label>
+        <label><input type="checkbox" name="tasks" value="Managing projects"> Managing projects</label>
+        <label><input type="checkbox" name="tasks" value="Building systems"> Building systems</label>
+        <label><input type="checkbox" name="tasks" value="Leading teams"> Leading teams</label>
+        <label><input type="checkbox" name="tasks" value="Research and learning"> Research and learning</label>
+      </div>
+    </div>
+
+    <!-- Q4 -->
+    <div class="question-block">
+      <label class="question-label">4. What is your highest qualification?</label>
+      <select name="qualification">
+        <option value="">Select qualification</option>
+        <option>SPM / O-Level</option>
+        <option>Diploma</option>
+        <option>Bachelor's Degree</option>
+        <option>Master's Degree</option>
+        <option>PhD</option>
+        <option>Professional Certification</option>
+      </select>
+    </div>
+
+    <!-- Q5 -->
+    <div class="question-block">
+      <label class="question-label">5. Have you had any internship or work experience?</label>
+      <div class="radio-group">
+        <label><input type="radio" name="has_experience" value="Yes"> Yes</label>
+        <label><input type="radio" name="has_experience" value="No"> No</label>
+      </div>
+    </div>
+
+    <!-- Q6 -->
+    <div class="question-block">
+      <label class="question-label">6. Where do you want to be in 3 years?</label>
+      <textarea name="goal_3yr" rows="3" placeholder="Describe your 3-year career goal..."></textarea>
+    </div>
+
+    <!-- Q7 -->
+    <div class="question-block">
+      <label class="question-label">7. Where do you want to be in 10 years?</label>
+      <textarea name="goal_10yr" rows="3" placeholder="Describe your 10-year career goal..."></textarea>
+    </div>
+
+    <!-- Q8 -->
+    <div class="question-block">
+      <label class="question-label">8. What matters most to you in a career? (select all that apply)</label>
+      <div class="checkbox-group">
+        <label><input type="checkbox" name="values" value="High salary"> High salary</label>
+        <label><input type="checkbox" name="values" value="Work-life balance"> Work-life balance</label>
+        <label><input type="checkbox" name="values" value="Career growth"> Career growth</label>
+        <label><input type="checkbox" name="values" value="Job security"> Job security</label>
+        <label><input type="checkbox" name="values" value="Making an impact"> Making an impact</label>
+        <label><input type="checkbox" name="values" value="Creativity and innovation"> Creativity and innovation</label>
+        <label><input type="checkbox" name="values" value="Helping others"> Helping others</label>
+      </div>
+    </div>
+
+    <!-- Q9 -->
+    <div class="question-block">
+      <label class="question-label">9. Are you open to roles outside your degree field?</label>
+      <div class="radio-group">
+        <label><input type="radio" name="open_to_other" value="Yes"> Yes</label>
+        <label><input type="radio" name="open_to_other" value="No"> No</label>
+        <label><input type="radio" name="open_to_other" value="Maybe"> Maybe</label>
+      </div>
+    </div>
+
+    <!-- Q10 -->
+    <div class="question-block">
+      <label class="question-label">10. Any specific roles or functions you have in mind? (optional)</label>
+      <textarea name="target_roles" rows="2" placeholder="e.g. HR Business Partner, Data Analyst..."></textarea>
+    </div>
+
+    <!-- SUBMIT -->
+    <button type="submit" class="btn-primary" id="submitQuestions">
+      Generate My Recommendations
+    </button>
+
+  </form>
+
+</div>
+{% endblock %}

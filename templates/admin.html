@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}CareerMap — Admin — Talent Pool{% endblock %}
+
+{% block content %}
+<div class="admin-page">
+
+  <div class="admin-header">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+      <div>
+        <h1 class="admin-title">Talent Pool</h1>
+        <p class="admin-subtitle">All candidates who have submitted their details.</p>
+      </div>
+      <div style="display:flex; gap:10px;">
+        <a href="/" class="btn-ghost">Back to App</a>
+        <a href="/admin/logout" class="btn-ghost">Logout</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="admin-table-wrap">
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Phone</th>
+          <th>Recommended Role</th>
+          <th>Industry</th>
+          <th>Qualification</th>
+          <th>Submitted</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for c in candidates %}
+        <tr>
+          <td>{{ c[0] }}</td>
+          <td>{{ c[1] }}</td>
+          <td>{{ c[2] }}</td>
+          <td>{{ c[3] or '—' }}</td>
+          <td>{{ c[5] or '—' }}</td>
+          <td>{{ c[7] or '—' }}</td>
+          <td>{{ c[8] or '—' }}</td>
+          <td>{{ c[10] }}</td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="8" style="text-align:center; color:#505050;">No submissions yet.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+</div>
+{% endblock %}

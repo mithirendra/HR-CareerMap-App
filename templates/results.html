@@ -1,0 +1,168 @@
+{% extends "base.html" %}
+
+{% block title %}CareerMap — Your Recommendations{% endblock %}
+
+{% block content %}
+
+<!-- Pass recommendations data to JavaScript -->
+<script>
+  const recommendations = {{ recommendations | tojson }};
+</script>
+
+<div class="results-page">
+
+  <!-- HEADER -->
+  <div class="results-header">
+    <h1 class="results-title">Your Career Recommendations</h1>
+    <p class="results-subtitle">Based on your CV and answers, here are your top career paths.</p>
+  </div>
+
+  <!-- PROFILE STRIP -->
+  <div class="profile-strip">
+    <div class="profile-name">{{ cv_data.name }}</div>
+    <div class="profile-meta">
+      {{ answers.qualification }} · {{ answers.industry }} · {{ answers.environment }}
+    </div>
+  </div>
+
+  <!-- PATH CARDS -->
+  <div class="path-grid">
+    {% for rec in recommendations %}
+    <div class="path-card {% if loop.first %}active{% endif %}" id="pc{{ loop.index0 }}" onclick="selectPath({{ loop.index0 }})">
+      <div class="badge {% if loop.index == 1 %}badge-best{% elif loop.index == 2 %}badge-stretch{% else %}badge-alt{% endif %}">
+        {{ rec.label }}
+      </div>
+      <div class="path-role">{{ rec.title }}</div>
+      <div class="path-dept">{{ rec.department }}</div>
+      <div class="bar-wrap">
+        <div class="bar-fill" style="width:{{ rec.match_pct }}%; background:#f49052;"></div>
+      </div>
+      <div class="bar-meta">{{ rec.match_pct }}% match · {{ rec.time_to_qualify }}</div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <!-- DETAIL TABS -->
+  <div class="detail-panel">
+    <div class="detail-tabs">
+      <div class="dtab active" id="dt0" onclick="switchTab(0)">Development Roadmap</div>
+      <div class="dtab" id="dt1" onclick="switchTab(1)">Skills Gap</div>
+      <div class="dtab" id="dt2" onclick="switchTab(2)">About This Role</div>
+    </div>
+
+    <!-- TAB 1 — ROADMAP -->
+    <div class="dpanel active" id="dp0">
+      <div class="roadmap" id="roadmapContent"></div>
+    </div>
+
+    <!-- TAB 2 — SKILLS GAP -->
+    <div class="dpanel" id="dp1">
+      <div class="gap-list" id="skillsGapContent"></div>
+    </div>
+
+    <!-- TAB 3 — ABOUT ROLE -->
+    <div class="dpanel" id="dp2">
+      <div class="role-facts" id="roleFactsContent"></div>
+    </div>
+
+  </div>
+
+  <!-- PATH SWITCHER -->
+  <div id="pathSwitcher" style="display:none; margin-bottom:1.5rem;">
+    <div class="switcher-grid" id="switcherContent"></div>
+  </div>
+
+  <!-- CTA ROW -->
+  <div class="cta-row">
+      <button class="btn-ghost" onclick="window.location.href='/upload'">Start Over</button>
+    </div>
+
+    <hr class="section-divider">
+
+    <div class="lock-notice">
+      <div class="lock-icon">🔒</div>
+      <div class="lock-title">Full Version Only</div>
+      <div class="lock-desc">Other features like Save your career plan, Download as PDF, and Explore different career paths, are only available in the full version of CareerMap. Contact Mitma Consulting to get the full version.</div>
+      <div class="lock-logo">
+        <a href="https://mitmaconsulting.framer.ai" target="_blank">
+          <img src="/static/images/mitma_logo_color.png" alt="Mitma Consulting">
+        </a>
+      </div>
+      <div class="lock-btns">
+        <a href="https://mitmaconsulting.framer.ai/contact" target="_blank" class="lock-btn">Contact Mitma Consulting →</a>
+        <a href="https://www.linkedin.com/in/" target="_blank" class="lock-btn">Connect on LinkedIn →</a>
+      </div>
+    </div>
+
+  <!-- OPPORTUNITIES SECTION -->
+  <div class="opportunities-section">
+    <h2 class="opp-title">Opportunities For You</h2>
+    <p class="opp-subtitle">Apply for these programmes that match your career path.</p>
+
+    <div class="opp-grid">
+
+      <!-- Internships -->
+      {% for opp in opportunities.internships %}
+      <div class="opp-card">
+        <div class="opp-tag tag-intern">Internship</div>
+        <div class="opp-name">{{ opp.title }}</div>
+        <div class="opp-company">{{ opp.company }}</div>
+        <div class="opp-meta">{{ opp.location }} · {{ opp.deadline }}</div>
+        <a href="{{ opp.link }}" target="_blank" class="opp-btn">Apply Now</a>
+      </div>
+      {% endfor %}
+
+      <!-- Graduate Programs -->
+      {% for opp in opportunities.graduate_programs %}
+      <div class="opp-card">
+        <div class="opp-tag tag-grad">Graduate Programme</div>
+        <div class="opp-name">{{ opp.title }}</div>
+        <div class="opp-company">{{ opp.company }}</div>
+        <div class="opp-meta">{{ opp.location }} · {{ opp.deadline }}</div>
+        <a href="{{ opp.link }}" target="_blank" class="opp-btn">Apply Now</a>
+      </div>
+      {% endfor %}
+
+      <!-- Scholarships -->
+      {% for opp in opportunities.scholarships %}
+      <div class="opp-card">
+        <div class="opp-tag tag-scholar">Scholarship</div>
+        <div class="opp-name">{{ opp.title }}</div>
+        <div class="opp-company">{{ opp.company }}</div>
+        <div class="opp-meta">{{ opp.location }} · {{ opp.deadline }}</div>
+        <a href="{{ opp.link }}" target="_blank" class="opp-btn">Apply Now</a>
+      </div>
+      {% endfor %}
+
+    </div>
+    <!-- end of opp-grid section -->
+
+  </div>
+  <!-- end of opportunities section -->
+
+    <!-- TALENT POOL CONSENT -->
+    <div class="talent-pool">
+        <h2 class="talent-title">Want to be considered for future roles?</h2>
+        <p class="talent-subtitle">Add yourself to our talent pool in the full version of CareerMap.</p>
+
+        <div class="lock-notice">
+          <div class="lock-icon">🔒</div>
+          <div class="lock-title">Full Version Only</div>
+          <div class="lock-desc">Other features like Join our talent pool and Get contacted when a matching role opens, are only available in the full version of CareerMap. Contact Mitma Consulting to get the full version.</div>
+          <div class="lock-logo">
+            <a href="https://mitmaconsulting.framer.ai" target="_blank">
+              <img src="/static/images/mitma_logo_color.png" alt="Mitma Consulting">
+            </a>
+          </div>
+          <div class="lock-btns">
+            <a href="https://mitmaconsulting.framer.ai/contact" target="_blank" class="lock-btn">Contact Mitma Consulting →</a>
+            <a href="https://www.linkedin.com/in/" target="_blank" class="lock-btn">Connect on LinkedIn →</a>
+          </div>
+        </div>
+
+    </div>
+
+</div>
+<!-- end of results-page section -->
+
+{% endblock %}

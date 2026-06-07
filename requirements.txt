@@ -1,0 +1,19 @@
+# ============================================
+# REQUIREMENTS.TXT — CareerMap
+# All Python packages this project needs.
+# Install everything in one go with:
+# pip install -r requirements.txt
+# ============================================
+
+# Web framework — serves pages and handles routes
+flask
+
+# Anthropic Claude API — powers the 3 AI calls
+anthropic
+
+# Loads your .env file so Flask can read your API key
+python-dotenv
+
+pdfplumber
+python-docx
+reportlab

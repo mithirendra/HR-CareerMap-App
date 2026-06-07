@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CareerMap — Admin Login</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/layout.css">
+  <link rel="stylesheet" href="/static/css/pages.css">
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="topbar-left">
+      <a href="/" style="text-decoration:none;"><div class="topbar-app-name">MITMA CAREER<span>MAP</span></div></a>
+      <div class="topbar-by">By Mitma Consulting</div>
+      <div class="topbar-subtitle">AI-powered Career Recommendations for Young Talent</div>
+    </div>
+    <div class="topbar-right">
+      <a href="https://mitmaconsulting.framer.ai/" target="_blank">
+        <img src="/static/images/mitma_logo_color.png" height="32" alt="Mitma Consulting"/>
+      </a>
+    </div>
+  </div>
+
+  <div class="admin-login-page">
+    <div class="admin-login-card">
+      <h1 class="admin-login-title">Admin Access</h1>
+      <p class="admin-login-subtitle">Enter your password to view the talent pool.</p>
+      <form method="POST">
+        <input type="password" name="password" placeholder="Enter password" autofocus>
+        {% if error %}
+        <p class="admin-login-error">{{ error }}</p>
+        {% endif %}
+        <button type="submit" class="btn-primary">Login</button>
+      </form>
+    </div>
+  </div>
+
+</body>
+</html>

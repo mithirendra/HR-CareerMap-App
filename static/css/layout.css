@@ -1,0 +1,205 @@
+/* CareerMap — Layout, Reset, Topbar, Shared Components */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #fffbf8;
+  color: #505050;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* --- Topbar --- */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 2rem;
+  background: #ffece1;
+  border-bottom: 1px solid #f0d9cc;
+}
+
+.topbar-app-name {
+  font-size: 20px;
+  font-weight: 700;
+  color: #000000;
+  letter-spacing: -0.5px;
+}
+
+.topbar-app-name span {
+  color: #f49052;
+}
+
+.topbar-by {
+  font-size: 11px;
+  font-weight: 600;
+  color: #f49052;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+.topbar-subtitle {
+  font-size: 13px;
+  font-weight: 400;
+  color: #505050;
+  margin-top: 4px;
+}
+
+.topbar-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+/* --- Buttons --- */
+.btn-start {
+  display: inline-block;
+  background: #f49052;
+  color: #ffffff;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 0.75rem 2rem;
+  border-radius: 10px;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.btn-start:hover {
+  background: #505050;
+}
+
+.btn-primary {
+  background: #f49052;
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  padding: 0.6rem 1.4rem;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-primary:hover {
+  background: #505050;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: #505050;
+  border: 1px solid #f0d9cc;
+  border-radius: 10px;
+  padding: 0.6rem 1.4rem;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.btn-ghost:hover {
+  border-color: #f49052;
+  color: #f49052;
+}
+
+/* --- Step progress bar --- */
+.step-bar {
+  display: flex;
+  align-items: center;
+  padding: 1rem 2rem;
+  background: #ffffff;
+  border-bottom: 1px solid #f0d9cc;
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.step-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 600;
+  background: #ffece1;
+  color: #f49052;
+  border: 1px solid #f0d9cc;
+  flex-shrink: 0;
+}
+
+.step.active .step-num {
+  background: #f49052;
+  color: #ffffff;
+  border-color: #f49052;
+}
+
+.step.done .step-num {
+  background: #f49052;
+  color: #ffffff;
+  border-color: #f49052;
+}
+
+.step-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: #505050;
+  white-space: nowrap;
+}
+
+.step.active .step-label {
+  color: #f49052;
+  font-weight: 600;
+}
+
+.step-line {
+  flex: 1;
+  height: 1px;
+  background: #f0d9cc;
+  margin: 0 12px;
+}
+
+.step-line.done {
+  background: #f49052;
+}
+
+/* --- Demo badge --- */
+.demo-badge {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  background: #f49052;
+  color: #ffffff;
+  padding: 3px 10px;
+  border-radius: 4px;
+  margin-top: 6px;
+  letter-spacing: 0.08em;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    margin-top: 40px;
+    padding: 16px;
+    color: #888;
+    font-size: 0.85rem;
+}
+
+footer hr {
+    border: none;
+    border-top: 1px solid #ddd;
+    margin-bottom: 12px;
+}

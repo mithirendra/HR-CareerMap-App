@@ -1,0 +1,20 @@
+# Environment and secrets
+venv/
+.env
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Database — never push to GitHub
+talent_pool.db
+
+# Uploaded files — never push to GitHub
+static/uploads/
+
+# VS Code
+.vscode/
+
+# Mac
+.DS_Store

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}CareerMap | Mitma Consulting{% endblock %}
+
+{% block content %}
+<div class="hero">
+  <h1 class="hero-title">Discover Your Career Path</h1>
+  <p class="hero-subtitle">AI-powered career recommendations built for young talent.</p>
+
+  <!-- HOW IT WORKS -->
+  <div class="how-it-works">
+    <p class="how-title">Here is how it works:</p>
+    <ol class="how-list">
+      <li>Upload your <span>CV</span> — we extract your skills and experience automatically</li>
+      <li>Answer <span>10 quick questions</span> about your interests, goals and values</li>
+      <li>Get your <span>personalised career recommendations</span> with a full development roadmap</li>
+      <li>Explore <span>internships, graduate programs and scholarships</span> you can apply for now</li>
+    </ol>
+  </div>
+
+  <a href="/upload" class="btn-start">Get Started</a>
+  <hr class="section-divider">
+  <p class="admin-label">Only for HR Admins</p>
+  <a href="/admin/login" class="btn-ghost">Admin Login</a>
+</div>
+{% endblock %}
